@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function login() {
+    return new Promise(function(resolve) {
+        setTimeout(function() {
+            resolve({ userId: 1, username: "Ayesha" });
+        }, 1000);
+    });
+}
+
+function getProfile(user) {
+    return new Promise(function(resolve, reject) {
+        setTimeout(function() {
+            const success = false;
+            if (success) {
+                resolve({ userId: user.userId, email: "ayesha@example.com" });
+            } else {
+                reject("Failed to fetch profile");
+            }
+        }, 1000);
+    });
+}
+
+login()
+    .then(function(user) {
+        console.log("Logged in:", user);
+        return getProfile(user);
+    })
+    .then(function(profile) {
+        console.log("Profile:", profile);
+    })
+    .catch(function(error) {
+        console.log("Error:", error);
+    });
+    </script>
+</body>
+</html>

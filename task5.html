@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        const promise1 = new Promise(function(resolve) {
+    setTimeout(function() {
+        resolve("Resolved in 1 second");
+    }, 1000);
+});
+
+const promise2 = new Promise(function(resolve) {
+    setTimeout(function() {
+        resolve("Resolved in 3 seconds");
+    }, 3000);
+});
+
+Promise.race([promise1, promise2])
+    .then(function(result) {
+        console.log("Winner:", result);
+    })
+    .catch(function(error) {
+        console.log("Error:", error);
+    });
+    </script>
+</body>
+</html>

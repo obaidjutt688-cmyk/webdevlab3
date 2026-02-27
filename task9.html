@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Session Counter</title>
+</head>
+<body>
+
+<h2>Page Reload Counter</h2>
+<p id="counter"></p>
+
+<script>
+    let count = sessionStorage.getItem("reloadCount");
+
+    if (count === null) {
+        count = 1;
+    } else {
+        count = parseInt(count) + 1;
+    }
+
+    sessionStorage.setItem("reloadCount", count);
+
+    document.getElementById("counter").textContent = 
+        "This page has been reloaded " + count + " times in this session.";
+</script>
+
+</body>
+</html>

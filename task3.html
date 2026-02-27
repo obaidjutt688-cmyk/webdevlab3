@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function fetchProductIDs() {
+    return new Promise(function(resolve) {
+        setTimeout(function() {
+            resolve([101, 102, 103]);
+        }, 1000);
+    });
+}
+
+function fetchProductDetails(productId) {
+    return new Promise(function(resolve) {
+        setTimeout(function() {
+            resolve({ id: productId, name: "Product " + productId, price: 500 });
+        }, 1000);
+    });
+}
+
+fetchProductIDs()
+    .then(function(ids) {
+        console.log("Product IDs:", ids);
+        return fetchProductDetails(ids[0]);
+    })
+    .then(function(details) {
+        console.log("First Product Details:", details);
+    })
+    .catch(function(error) {
+        console.log("Error:", error);
+    });
+    </script>
+    
+</body>
+</html>
